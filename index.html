@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>小雨厨房</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="小雨厨房">
+<meta name="theme-color" content="#3b82f6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="main">
+
+  <!-- 食谱列表 -->
+  <section id="view-recipes" class="view">
+    <header class="topbar">
+      <h1><img src="icons/icon-192.png" class="logo" alt="">小雨厨房</h1>
+      <button class="icon-btn" id="btn-add-recipe" title="新菜谱">＋</button>
+    </header>
+    <div class="chips" id="cuisine-chips"></div>
+    <div id="recipe-list" class="list"></div>
+    <div id="recipes-empty" class="empty hidden">
+      <div class="empty-icon">🍳</div>
+      <p>还没有菜谱<br>点右上角 ＋ 记录你的第一道菜</p>
+    </div>
+  </section>
+
+  <!-- 食谱详情 -->
+  <section id="view-detail" class="view hidden">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-back-detail">‹</button>
+      <h1 id="detail-title"></h1>
+      <button class="text-btn" id="btn-edit-recipe">编辑</button>
+    </header>
+    <div id="detail-body" class="scroll-body"></div>
+  </section>
+
+  <!-- 食谱编辑 -->
+  <section id="view-editor" class="view hidden">
+    <header class="topbar">
+      <button class="text-btn" id="btn-cancel-editor">取消</button>
+      <h1 id="editor-title">新菜谱</h1>
+      <button class="text-btn strong" id="btn-save-recipe">保存</button>
+    </header>
+    <div class="scroll-body form">
+      <label>菜名<input type="text" id="f-name" placeholder="比如：番茄炒蛋" autocomplete="off"></label>
+      <div id="name-suggest" class="suggest-chips"></div>
+      <label>分类
+        <select id="f-cuisine">
+          <option>中餐</option><option>西餐</option><option>日料</option>
+          <option>烘焙</option><option>饮品</option><option>其他</option>
+        </select>
+      </label>
+      <label>一句话介绍<input type="text" id="f-summary" placeholder="可选"></label>
+      <label class="photo-label">菜品照片</label>
+      <input type="file" id="f-photo" accept="image/*" hidden>
+      <div id="photo-preview" class="photo-preview">📷 点击选择照片</div>
+      <h3>食材 <button class="mini-btn" id="btn-add-ing">＋ 添加</button></h3>
+      <div id="ing-rows"></div>
+      <h3>步骤 <button class="mini-btn" id="btn-add-step">＋ 添加</button></h3>
+      <div id="step-rows"></div>
+      <label>心得笔记<textarea id="f-notes" rows="3" placeholder="口味调整、火候经验……"></textarea></label>
+      <button class="danger-btn hidden" id="btn-delete-recipe">删除这道菜</button>
+    </div>
+  </section>
+
+  <!-- 食材库 -->
+  <section id="view-pantry" class="view hidden">
+    <header class="topbar">
+      <h1>食材库</h1>
+      <button class="icon-btn" id="btn-add-pantry">＋</button>
+    </header>
+    <div id="pantry-list" class="list"></div>
+    <div id="pantry-empty" class="empty hidden">
+      <div class="empty-icon">🌿</div>
+      <p>记录食盐、酱油等常用食材的产地来源<br>写食谱时可以直接引用</p>
+    </div>
+  </section>
+
+  <!-- 食材编辑 -->
+  <section id="view-pantry-editor" class="view hidden">
+    <header class="topbar">
+      <button class="text-btn" id="btn-cancel-pantry">取消</button>
+      <h1 id="pantry-editor-title">添加食材</h1>
+      <button class="text-btn strong" id="btn-save-pantry">保存</button>
+    </header>
+    <div class="scroll-body form">
+      <label>名称<input type="text" id="p-name" placeholder="如：食盐"></label>
+      <label>品牌<input type="text" id="p-brand" placeholder="如：中盐"></label>
+      <label>产地<input type="text" id="p-origin" placeholder="如：青海茶卡盐湖"></label>
+      <label>购买渠道<input type="text" id="p-source" placeholder="如：盒马"></label>
+      <label>备注<textarea id="p-notes" rows="2" placeholder="保质期、配料表、安全认证……"></textarea></label>
+      <button class="danger-btn hidden" id="btn-delete-pantry">删除</button>
+    </div>
+  </section>
+
+  <!-- 问小雨 -->
+  <section id="view-chat" class="view hidden">
+    <header class="topbar">
+      <h1>问小雨 👩‍🍳</h1>
+      <button class="text-btn" id="btn-clear-chat">清空</button>
+    </header>
+    <div id="chat-body" class="chat-body"></div>
+    <div class="chat-input-bar">
+      <textarea id="chat-input" rows="1" placeholder="问问小雨……"></textarea>
+      <button id="btn-send" class="send-btn">↑</button>
+    </div>
+  </section>
+
+  <!-- 设置 -->
+  <section id="view-settings" class="view hidden">
+    <header class="topbar"><h1>设置</h1></header>
+    <div class="scroll-body form">
+      <h3>智谱 GLM</h3>
+      <label>API Key<input type="password" id="s-apikey" placeholder="粘贴你的 API Key"></label>
+      <label>模型<input type="text" id="s-model" placeholder="glm-4-flash"></label>
+      <p class="hint">在 open.bigmodel.cn 注册后创建密钥。glm-4-flash 免费；想要更聪明的小雨可以换更高级的模型。密钥只保存在你自己的手机里。</p>
+      <h3>数据</h3>
+      <button class="plain-btn" id="btn-export">导出备份（JSON）</button>
+      <label class="plain-btn file-btn">导入备份<input type="file" id="btn-import" accept=".json" hidden></label>
+      <p class="hint">建议偶尔导出一次备份。所有数据（菜谱、照片、食材库）都只存在本机。</p>
+      <h3>关于</h3>
+      <p class="hint">小雨厨房 v0.1 · 本地优先 · 无服务器</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- 底部导航 -->
+<nav class="tabbar">
+  <button data-tab="recipes" class="tab active"><span>📖</span>食谱</button>
+  <button data-tab="pantry" class="tab"><span>🌿</span>食材库</button>
+  <button data-tab="chat" class="tab"><span>💬</span>问小雨</button>
+  <button data-tab="settings" class="tab"><span>⚙️</span>设置</button>
+</nav>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
